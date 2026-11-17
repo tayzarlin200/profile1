@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header>
+        <h1>自己紹介</h1>
+        <nav>
+            <a href="#favorite">好きな食べ物</a>
+            <a href="#your-turn">あなたの番</a>
+            <a href="#form">感想を送る</a>
+        </nav>
+    </header>
+    <main>
+        <table>
+            <tr>
+                <th>名前</th>
+                <th>年齢</th>
+                <th>性別</th>
+            </tr>
+            <tr>
+                <td>BO TAY</td>
+                <td>22</td>
+                <td>男性</td>
+            </tr>
+        </table>
+         <h1>趣味 : ゲーム</h1>
+        <ul>
+            <li>PUBG</li>
+            <li>Arena Breakout Infinite</li>
+        </ul>
+        <img src="img/pubg.jpg" width="200" height="130">
+        <img src="img/ABI.jpg" width="200" height="130">
+
+        <h2 id="favorite">好きな食べ物</h2>
+        <ul>
+            <li>カレー</li>
+            <li>ラーメン</li>
+            <li>寿司</li>
+        </ul>
+
+        <h2 id="your-turn">あなたの番</h2>
+        <form action="#" method="post">
+            <label for="your_name">名前:</label>
+            <input type="text" id="your_name" name="name"><br>
+
+            <label for="your_age">年齢:</label>
+            <input type="number" id="your_age" name="age"><br>
+
+            <label for="your_gender">性別:</label>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">男性</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">女性</label><br>
+        </form>
+
+        <h2 id="form">感想を送る</h2>
+        <form action=program.php method="post">
+            <textarea name="message" rows="20" cols="100" placeholder="メッセージを入力してください"></textarea><br>
+            <input type="submit" value="送信">
+        </form>
+    </main>
+</body>
+</html>

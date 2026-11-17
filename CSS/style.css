@@ -3,6 +3,7 @@ h1 {
 }
 table, th , td {
     border: 1px solid #ff0000;
+    padding: 8px;
 }
 .favorite {
     color: #0f0e0e;
@@ -11,9 +12,31 @@ table, th , td {
 h2 {
     color: #ff0000;
     border-bottom: 2px solid #0b62b9;
+    margin-top: 24px;
 }
 
 ul {
     list-style-type: square;
     padding-left: 20px;
+}
+header {
+    background-color: skyblue;
+}
+header, main , footer, nav {
+    border: 1px solid #000000;
+
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+nav a {
+     display: inline-block;
+    padding: 6px 12px;
+    background-color: #ffffff;
+    border-radius: 999px;
+    color: #333333;
 }
