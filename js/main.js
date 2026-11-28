@@ -7,12 +7,15 @@ function greet() {
 function answer() {
     const question = document.getElementById("question").value;
     let message = "";
-    if (question === "趣味は？") {
+    
+    if (question.includes("趣味")) {
         message = "ゲームとアニメです。";
-    } else if (question === "好きな食べ物は？") {
+    } else if (question.includes("食べ物")) {
         message = "カレーです。";
-    } else if (question === "出身は？") {
+    } else if (question.includes("出身")) {
         message = "ミャンマーです。";
+    } else if (question.includes("好きな")) {
+        message = "ねこが好きです。";
     } else {
         message = "その質問には、まだ答えられません。";
     }
