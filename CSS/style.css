@@ -54,6 +54,9 @@ nav a {
     border-radius: 999px;
     color: #333333;
 }
+.unknown {
+    color: gray;
+}
 
 @media (max-width: 600px) {
     header {
