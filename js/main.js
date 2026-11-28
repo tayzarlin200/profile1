@@ -9,6 +9,10 @@ function answer() {
     let message = "";
     if (question === "趣味は？") {
         message = "ゲームとアニメです。";
+    } else if (question === "好きな食べ物は？") {
+        message = "カレーです。";
+    } else if (question === "出身は？") {
+        message = "ミャンマーです。";
     } else {
         message = "その質問には、まだ答えられません。";
     }
