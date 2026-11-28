@@ -3,3 +3,14 @@ function greet() {
     const name = document.getElementById("guest-name").value;
     document.getElementById("reply").textContent = name + "さん、久しぶりですね！何がお探しですか？";   
 }
+
+function answer() {
+    const question = document.getElementById("question").value;
+    let message = "";
+    if (question === "趣味は？") {
+        message = "ゲームとアニメです。";
+    } else {
+        message = "その質問には、まだ答えられません。";
+    }
+    document.getElementById("reply").textContent = message;
+}
