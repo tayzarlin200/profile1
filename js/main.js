@@ -56,6 +56,16 @@ function answer() {
     } else {
         addMessage(message, "bot");
     }
-}
-    addMessage(question, "user");
-    addMessage(message, who);
+};
+
+// 天気の API の返事から、使う値だけを写した（仮のデータ）
+const weather = {
+    daily: {
+        time: ["2026-12-01", "2026-12-02"],
+        temperature_2m_max: [17.6, 11.2],
+        temperature_2m_min: [9.4, 6.6]
+    }
+};
+
+console.log(weather.daily.temperature_2m_max[0]);
+console.log(weather.daily.temperature_2m_min[1]);
