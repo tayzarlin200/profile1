@@ -2,16 +2,15 @@ console.log("main.js を読み込みました");
 const hobbyWords = ["趣味", "好きなこと", "休みの日", "はまっている"];
 const foodWords = ["食べ物", "ごはん"];
 const hometownWords = ["出身", "どこから"];
-const singerwords = ["好きな歌手", "歌手"]
-const gamewords = ["好きなゲーム", "ゲーム"]
-const petwords = ["ペット", "猫", "犬"]
-const sportwords = ["好きスポーツ", "スポーツ"]
-const musicwords = ["好き音楽", "音楽"]
-const bookwords = ["好きな本", "本"];
-const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
-console.log(hobbyRule);
-console.log(hobbyRule.reply);
-console.log(hobbyRule.words);
+
+const rules = [
+    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "ピーマンが苦手です。" },
+    { words: hobbyWords, reply: "ゲームと散歩です。" },
+    { words: foodWords, reply: "カレーです。" },
+    { words: hometownWords, reply: "名古屋です。" },
+    { words: ["誕生日"], reply: "4月です。" },
+    { words: ["好き"], reply: "ねこが好きです。" }
+];
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -39,36 +38,24 @@ function addMessage(text, who) {
     document.getElementById("log").appendChild(bubble);
 }
 
+function findReply(question) {
+    for (const rule of rules) {
+        if (hasWord(question, rule.words)) {
+            return rule.reply;
+        }
+    }
+    return "";
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
-    replyBox.classList.remove("unknown");
-    let message = "";
-    let who = "bot";
-    if (hasWord(question, hobbyRule.words)) {
-        message = hobbyRule.reply;
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
-        message = "ピーマンが苦手です。";
-    } else if (hasWord(question, foodWords)) {
-        message = "カレーです。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "ミャンマーです。";
-    } else if (hasWord(question, singerwords)) {
-        message = "Kendrik と Eminem";
-    } else if (hasWord(question, gamewords)) {
-        message = "最近は Magic Chess GO GO をやっています。";
-    } else if (hasWord(question, petwords)) {
-        message = "犬が好きです。";
-    } else if (hasWord(question, sportwords)) {
-        message = "サッカーが好きです。";
-    } else if (hasWord(question, musicwords)) {
-        message = "let her go by Passenger";
-    } else if (hasWord(question, bookwords)) {
-        message = "最近は『1984』を読んでいます。";
+    addMessage(question, "user");
+    const message = findReply(question);
+    if (message === "") {
+        addMessage("その質問には、まだ答えられません。", "bot unknown");
     } else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown";
+        addMessage(message, "bot");
     }
+}
     addMessage(question, "user");
     addMessage(message, who);
-}
