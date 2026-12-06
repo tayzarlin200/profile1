@@ -8,6 +8,11 @@ const petwords = ["ペット", "猫", "犬"]
 const sportwords = ["好きスポーツ", "スポーツ"]
 const musicwords = ["好き音楽", "音楽"]
 const bookwords = ["好きな本", "本"];
+const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
+console.log(hobbyRule);
+console.log(hobbyRule.reply);
+console.log(hobbyRule.words);
+
 function greet() {
     const name = document.getElementById("guest-name").value;
     document.getElementById("reply").textContent = name + "さん、久しぶりですね！何がお探しですか？";   
@@ -23,13 +28,25 @@ function hasWord(question, words) {
     return false;
 }
 
+function addMessage(text, who) {
+    // 吹き出しの部品を作る
+    const bubble = document.createElement("p");
+    // 受け取った文を入れる
+    bubble.textContent = text;
+     // bubble と、受け取った who（user か bot）の class を付ける
+    bubble.className = "bubble " + who;
+     // 会話の箱に足す
+    document.getElementById("log").appendChild(bubble);
+}
+
 function answer() {
     const question = document.getElementById("question").value;
     const replyBox = document.getElementById("reply");
     replyBox.classList.remove("unknown");
     let message = "";
-    if (hasWord(question, hobbyWords)) {
-        message = "ゲームと散歩です。";
+    let who = "bot";
+    if (hasWord(question, hobbyRule.words)) {
+        message = hobbyRule.reply;
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
         message = "ピーマンが苦手です。";
     } else if (hasWord(question, foodWords)) {
@@ -50,7 +67,8 @@ function answer() {
         message = "最近は『1984』を読んでいます。";
     } else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown";
     }
-    replyBox.textContent = message;
+    addMessage(question, "user");
+    addMessage(message, who);
 }
