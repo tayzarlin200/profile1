@@ -95,6 +95,7 @@ const weather = {
 console.log(weather.daily.temperature_2m_max[0]);
 console.log(weather.daily.temperature_2m_min[1]);
 
+let count = 0;
 
 function showLength() {
     const question = document.getElementById("question").value;
@@ -106,8 +107,10 @@ function send(event) {
     answer();
     document.getElementById("question").value = "";
     showLength();
+    count = count + 1;
+    document.getElementById("sent-count").textContent = "送った回数：" + count + "回";
 }
 
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
-document.getElementById("question").addEventListener("input", showLength);
+document.getElementById("question").addEventListener("change", showLength);
