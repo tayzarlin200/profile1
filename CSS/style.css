@@ -74,6 +74,28 @@ nav a {
     background-color: #ffffff;
 }
 
+#recommend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card {
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 16px;
+    width: 150px;
+    background-color: #ffffff;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card p {
+    margin-bottom: 0;
+}
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;

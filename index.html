@@ -37,11 +37,7 @@
         <img src="img/ABI.jpg" width="200" height="130">
 
         <h2 id="favorite">好きな食べ物</h2>
-        <ul>
-            <li>カレー</li>
-            <li>ラーメン</li>
-            <li>寿司</li>
-        </ul>
+        <div id="recommend"></div>
 
         <h2 id="your-turn">あなたの番</h2>
         <form action="#" method="post">
@@ -66,11 +62,11 @@
          <h2 id="ask">質問コーナー</h2>
         <p>名前を入れて、ボタンを押してください。</p>
         <input type="text" id="guest-name">
-        <button onclick="greet()">あいさつする</button>
+        <button id="greet-button">あいさつする</button>
         <p>質問を入れて、ボタンを押してください。</p>
-        <input type="text" id="question">
-        <button onclick="answer()">質問する</button>
         <p id="reply"></p>
+        <input type="text" id="question">
+        <button id="ask-button">質問する</button>
         <div id="log"></div>
     </main>
     <script src="js/main.js"></script>

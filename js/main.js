@@ -12,6 +12,31 @@ const rules = [
     { words: ["好き"], reply: "ねこが好きです。" }
 ];
 
+const favorites  = [
+    { name: "カレー", comment: "辛いのが好きです。" },
+    { name: "ラーメン", comment: "醬油ラーメンが好きです。" },
+    { name: "寿司", comment: "サーモンが好きです。" }
+]
+
+const recommend = document.getElementById("recommend");
+
+for (const item of favorites) {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const comment = document.createElement("p");
+    comment.textContent = item.comment;
+
+    card.appendChild(title);
+    card.appendChild(comment);
+
+    recommend.appendChild(card);
+}
+
 function greet() {
     const name = document.getElementById("guest-name").value;
     document.getElementById("reply").textContent = name + "さん、久しぶりですね！何がお探しですか？";   
@@ -69,3 +94,6 @@ const weather = {
 
 console.log(weather.daily.temperature_2m_max[0]);
 console.log(weather.daily.temperature_2m_min[1]);
+
+document.getElementById("ask-button").addEventListener("click", answer);
+document.getElementById("greet-button").addEventListener("click", greet);
