@@ -95,5 +95,13 @@ const weather = {
 console.log(weather.daily.temperature_2m_max[0]);
 console.log(weather.daily.temperature_2m_min[1]);
 
-document.getElementById("ask-button").addEventListener("click", answer);
+
 document.getElementById("greet-button").addEventListener("click", greet);
+
+function send(event) {
+    event.preventDefault();
+    answer();
+    document.getElementById("question").value = "";
+}
+
+document.getElementById("ask-form").addEventListener("submit", send);
