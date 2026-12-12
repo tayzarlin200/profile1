@@ -60,7 +60,11 @@ function addMessage(text, who) {
      // bubble と、受け取った who（user か bot）の class を付ける
     bubble.className = "bubble " + who;
      // 会話の箱に足す
+    const log = document.getElementById("log");
+    log.scrollTop = log.scrollHeight;
     document.getElementById("log").appendChild(bubble);
+    // const log = document.getElementById("log");
+    // log.scrollTop = log.scrollHeight;
 }
 
 function findReply(question) {
